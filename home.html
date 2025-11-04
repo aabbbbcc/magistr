@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana Səhifə - Magistr Hazırlıq</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="home.html" class="logo">🎓 Magistr Testləri</a>
+            <ul>
+                <li><a href="leaderboard.html" class="nav-icon-btn"><img src="leaderboard-icon.png" alt="Leaderboard"></a></li>
+                <li><a href="profile.html" class="nav-icon-btn"><img src="profile-icon.png" alt="Profile"></a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="nav-contact-btn" onclick="openContactModal()">Əlaqə</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <h2>📧 Bizimlə Əlaqə</h2>
+            <p style="text-align: center; color: #777; margin-bottom: 1rem; font-size: 0.9rem;">Fikir və təkliflərinizi bizə yazın</p>
+            <form class="contact-form" onsubmit="submitFeedback(event)">
+                <div>
+                    <label for="contactMessage">Mesajınız</label>
+                    <textarea id="contactMessage" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <div class="contact-form-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeContactModal()">Ləğv et</button>
+                    <button type="submit" class="btn-submit">Göndər</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="home-container">
+        <div class="home-hero">
+            <h1>🎓 Magistr Testləri</h1>
+            <p>Fənn seç və ya imtahan ver - uğurlarınızı izləyin</p>
+        </div>
+        
+        <div class="home-content">
+            <!-- Subject Section -->
+            <div class="subject-section content-box">
+                <div class="section-header">
+                    <h2>📚 Fənnlər</h2>
+                </div>
+                <div class="subject-grid">
+                    <div class="subject-card mentiq" onclick="selectSubject('mentiq')">
+                        <div class="icon">
+                            <img src="mentiq.gif" alt="Məntiq" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <h3>Məntiq</h3>
+                    </div>
+                    <div class="subject-card informatika" onclick="selectSubject('informatika')">
+                        <div class="icon">
+                            <img src="informatika.gif" alt="İnformatika" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <h3>İnformatika</h3>
+                    </div>
+                    <div class="subject-card ingilis" onclick="selectSubject('ingilis')">
+                        <div class="icon">
+                            <img src="english.gif" alt="İngilis dili" style="width: 100%; height: 100%; object-fit: contain;">
+                        </div>
+                        <h3>İngilis dili</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Exam Cards Section -->
+            <div class="exam-section content-box">
+                <div class="section-header">
+                    <h2>🎯 İmtahanlar</h2>
+                </div>
+                <div class="exam-cards-container" id="examCardsContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Exam Mode Selection Modal -->
+    <div class="exam-mode-modal" id="examModeModal">
+        <div class="exam-mode-modal-content">
+            <button class="close-modal" onclick="closeExamModeModal()">✕</button>
+            <h2 style="text-align: center; margin-bottom: 2rem; font-size: 1.8rem;">İmtahan rejimini seçin</h2>
+            <div class="exam-mode-options">
+                <div class="exam-mode-option" onclick="selectExamMode(true)">
+                    <div class="mode-icon">⏱️</div>
+                    <h3>Vaxtla İmtahan</h3>
+                    <p>3 saat vaxt limiti ilə imtahan</p>
+                </div>
+                <div class="exam-mode-option" onclick="selectExamMode(false)">
+                    <div class="mode-icon">♾️</div>
+                    <h3>Vaxtsız İmtahan</h3>
+                    <p>Vaxt limiti olmadan imtahan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Chat Button -->
+    <button class="chat-button" onclick="toggleChatbot()" id="chatButton">
+        <img src="chat-icon.png" alt="Chat" style="width: 36px; height: 36px;">
+    </button>
+
+    <!-- AI Chatbot Modal -->
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <h3>AI Köməkçi</h3>
+            <button class="close-chat" onclick="toggleChatbot()">✕</button>
+        </div>
+        <div class="chatbot-messages" id="chatMessages">
+            <div class="bot-message">
+                Salam! Mən sizə magistr hazırlığınızda kömək edə bilərəm. Sualınızı yazın.
+            </div>
+        </div>
+        <div class="chatbot-input">
+            <input type="text" id="chatInput" placeholder="Sualınızı yazın..." onkeypress="handleChatEnter(event)">
+            <button onclick="sendChatMessage()">➤</button>
+        </div>
+    </div>
+
+    <!-- <footer>
+        <p>© 2025 Magistr Hazırlıq Platforması</p>
+    </footer> -->
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            init();
+            loadExamCards();
+        };
+    </script>
+</body>
+</html>
+

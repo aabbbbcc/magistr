@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İmtahan Nəticəsi - Magistr Hazırlıq</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="home.html" class="logo">🎓 Magistr Testləri</a>
+            <ul>
+                <li><a href="leaderboard.html" class="nav-icon-btn"><img src="leaderboard-icon.png" alt="Leaderboard"></a></li>
+                <li><a href="profile.html" class="nav-icon-btn"><img src="profile-icon.png" alt="Profile"></a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="nav-contact-btn" onclick="openContactModal()">Əlaqə</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <h2>📧 Bizimlə Əlaqə</h2>
+            <p style="text-align: center; color: #777; margin-bottom: 1rem; font-size: 0.9rem;">Fikir və təkliflərinizi bizə yazın</p>
+            <form class="contact-form" onsubmit="submitFeedback(event)">
+                <div>
+                    <label for="contactMessage">Mesajınız</label>
+                    <textarea id="contactMessage" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <div class="contact-form-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeContactModal()">Ləğv et</button>
+                    <button type="submit" class="btn-submit">Göndər</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="exam-result-container">
+            <div class="exam-result-card">
+                <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 1rem;">🎉 İmtahan Tamamlandı!</h1>
+                
+                <div class="exam-result-score" id="resultPercentage">0%</div>
+                
+                <div class="exam-result-details">
+                    <div class="exam-result-stat">
+                        <div class="exam-result-stat-value" id="resultCorrect">0</div>
+                        <div class="exam-result-stat-label">Düzgün</div>
+                    </div>
+                    <div class="exam-result-stat">
+                        <div class="exam-result-stat-value" id="resultWrong" style="color: var(--duolingo-red);">0</div>
+                        <div class="exam-result-stat-label">Səhv</div>
+                    </div>
+                    <div class="exam-result-stat">
+                        <div class="exam-result-stat-value" id="resultTotal" style="color: var(--duolingo-blue);">0</div>
+                        <div class="exam-result-stat-label">Cəmi</div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="window.location.href='home.html'">Ana Səhifə</button>
+                    <button class="btn btn-secondary" onclick="window.location.href='leaderboard.html'">Liderlik Lövhəsi</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Magistr Hazırlıq Platforması</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            init();
+            const resultStr = localStorage.getItem('examResult');
+            if (resultStr) {
+                const result = JSON.parse(resultStr);
+                document.getElementById('resultPercentage').textContent = result.percentage + '%';
+                document.getElementById('resultCorrect').textContent = result.correct;
+                document.getElementById('resultWrong').textContent = result.total - result.correct;
+                document.getElementById('resultTotal').textContent = result.total;
+                
+                // Clear exam data
+                localStorage.removeItem('currentExamId');
+                localStorage.removeItem('examWithTime');
+                localStorage.removeItem('examStartTime');
+                localStorage.removeItem('examAnswers');
+                localStorage.removeItem('currentExamQuestions');
+                localStorage.removeItem('examResult');
+            } else {
+                window.location.href = 'home.html';
+            }
+        };
+    </script>
+</body>
+</html>
+

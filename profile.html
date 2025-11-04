@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - Magistr Hazırlıq</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="home.html" class="logo">🎓 Magistr Testləri</a>
+            <ul>
+                <li><a href="leaderboard.html" class="nav-icon-btn"><img src="leaderboard-icon.png" alt="Leaderboard"></a></li>
+                <li><a href="profile.html" class="nav-icon-btn"><img src="profile-icon.png" alt="Profile"></a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="nav-contact-btn" onclick="openContactModal()">Əlaqə</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <h2>📧 Bizimlə Əlaqə</h2>
+            <p style="text-align: center; color: #777; margin-bottom: 1rem; font-size: 0.9rem;">Fikir və təkliflərinizi bizə yazın</p>
+            <form class="contact-form" onsubmit="submitFeedback(event)">
+                <div>
+                    <label for="contactMessage">Mesajınız</label>
+                    <textarea id="contactMessage" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <div class="contact-form-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeContactModal()">Ləğv et</button>
+                    <button type="submit" class="btn-submit">Göndər</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container profile-container">
+        <div class="profile-card">
+            <div class="profile-header">
+                <h1 style="font-size: 1.5rem; font-weight: 900; margin-bottom: 1rem;">Profil Məlumatları</h1>
+                <div class="profile-avatar-upload">
+                    <div class="profile-avatar-display" id="profileAvatarDisplay">
+                        👤
+                    </div>
+                    <button class="avatar-upload-btn" onclick="document.getElementById('avatarInput').click()">📷</button>
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;" onchange="uploadAvatar(event)">
+                </div>
+            </div>
+
+            <form id="profileForm" onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label>Ad</label>
+                    <input type="text" id="profileName" placeholder="Adınızı daxil edin" required>
+                </div>
+                <div class="form-group">
+                    <label>Soyad</label>
+                    <input type="text" id="profileSurname" placeholder="Soyadınızı daxil edin" required>
+                </div>
+                <div class="form-group">
+                    <label>İstifadəçi adı</label>
+                    <input type="text" id="profileUsername" placeholder="İstifadəçi adı" required>
+                </div>
+                <div class="profile-buttons">
+                    <button type="submit" class="btn btn-primary">Yadda saxla</button>
+                    <button type="button" class="btn btn-logout" onclick="logout()">Çıxış</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="dashboard-section">
+            <h2 class="section-title">🏆 Statistika</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">🏅</div>
+                    <div class="stat-value" id="leaderboardRank">-</div>
+                    <div class="stat-label">Liderlik Reytinqi</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧠</div>
+                    <div class="stat-value" id="mentiqSolved">0</div>
+                    <div class="stat-label">Məntiq Sualları</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💻</div>
+                    <div class="stat-value" id="informatikaSolved">0</div>
+                    <div class="stat-label">İnformatika Sualları</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📘</div>
+                    <div class="stat-value" id="ingilisSolved">0</div>
+                    <div class="stat-label">İngilis Dili Sualları</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Magistr Hazırlıq Platforması</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            init();
+            updateDashboard();
+        };
+    </script>
+</body>
+</html>
+

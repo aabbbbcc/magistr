@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mövzular - Magistr Hazırlıq</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="home.html" class="logo">🎓 Magistr Testləri</a>
+            <ul>
+                <li><a href="leaderboard.html" class="nav-icon-btn"><img src="leaderboard-icon.png" alt="Leaderboard"></a></li>
+                <li><a href="profile.html" class="nav-icon-btn"><img src="profile-icon.png" alt="Profile"></a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="nav-contact-btn" onclick="openContactModal()">Əlaqə</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <h2>📧 Bizimlə Əlaqə</h2>
+            <p style="text-align: center; color: #777; margin-bottom: 1rem; font-size: 0.9rem;">Fikir və təkliflərinizi bizə yazın</p>
+            <form class="contact-form" onsubmit="submitFeedback(event)">
+                <div>
+                    <label for="contactMessage">Mesajınız</label>
+                    <textarea id="contactMessage" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <div class="contact-form-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeContactModal()">Ləğv et</button>
+                    <button type="submit" class="btn-submit">Göndər</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="topics-container">
+        <div class="topics-header">
+            <h1 id="topicsSubjectTitle">Mövzular</h1>
+        </div>
+        <div class="topics-grid" id="topicsGrid"></div>
+    </div>
+
+    <footer>
+        <p>© 2025 Magistr Hazırlıq Platforması</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            init();
+            showTopicsPage();
+        };
+    </script>
+</body>
+</html>
+

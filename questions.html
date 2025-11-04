@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suallar - Magistr Hazırlıq</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="home.html" class="logo">🎓 Magistr Testləri</a>
+            <ul>
+                <li><a href="leaderboard.html" class="nav-icon-btn"><img src="leaderboard-icon.png" alt="Leaderboard"></a></li>
+                <li><a href="profile.html" class="nav-icon-btn"><img src="profile-icon.png" alt="Profile"></a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="nav-contact-btn" onclick="openContactModal()">Əlaqə</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Warning Modal -->
+    <div id="warningModal" class="warning-modal active">
+        <div class="warning-modal-content">
+            <h2>⚠️ DİQQƏT!</h2>
+            <div class="warning-list">
+                <ol>
+                    <li><strong>Məntiq suallarında və ya şəkilli suallarda AI izahına güvənməyin.</strong></li>
+                    <li><strong>Hər hansı sualda səhvlik görsəniz xahiş olunur yuxarıdakı Əlaqə buttonu ilə bizə bildirin.</strong></li>
+                    <li><strong>AI Chatbot magistr kitabları ilə öyrədilib. Əgər yanlış məlumat verdiyini görsəniz bizə bildirməyiniz xahiş olunur.</strong></li>
+                </ol>
+            </div>
+            <div class="warning-modal-footer">
+                <button class="btn-understand" onclick="closeWarningModal()">Başa Düşdüm</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <h2>📧 Bizimlə Əlaqə</h2>
+            <p style="text-align: center; color: #777; margin-bottom: 1rem; font-size: 0.9rem;">Fikir və təkliflərinizi bizə yazın</p>
+            <form class="contact-form" onsubmit="submitFeedback(event)">
+                <div>
+                    <label for="contactMessage">Mesajınız</label>
+                    <textarea id="contactMessage" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <div class="contact-form-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeContactModal()">Ləğv et</button>
+                    <button type="submit" class="btn-submit">Göndər</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="questions-layout">
+            <div class="questions-sidebar">
+                <h3>Fənn</h3>
+                <div class="dropdown-field">
+                    <select id="subjectDropdown" class="custom-dropdown" onchange="changeSubjectDropdown(this.value)">
+                        <option value="mentiq">Məntiq</option>
+                        <option value="informatika">İnformatika</option>
+                        <option value="ingilis">İngilis dili</option>
+                    </select>
+                </div>
+                
+                <h3 style="margin-top: 1.5rem;">Mövzu</h3>
+                <div class="dropdown-field">
+                    <select id="topicDropdown" class="custom-dropdown" onchange="changeTopicDropdown(this.value)">
+                        <!-- Topics will be loaded dynamically -->
+                    </select>
+                </div>
+
+                <h3 style="margin-top: 1.5rem;">İrəliləyiş</h3>
+                <div class="progress-circle" id="progressCircle">
+                    <div class="progress-circle-inner">
+                        <div class="progress-number" id="progressNumber">0</div>
+                        <div class="progress-label">tamamlandı</div>
+                    </div>
+                </div>
+                <p style="text-align: center; font-weight: 700; color: #777;">
+                    <span id="currentQ">1</span> / <span id="totalQ">20</span> sual
+                </p>
+            </div>
+
+            <div class="questions-main">
+                <div class="question-card">
+                    <h2 id="questionTopicTitle" style="margin-bottom: 2rem; font-size: 1.5rem; color: var(--duolingo-green);">Mövzu</h2>
+                    <img id="questionImage" class="question-image hidden" src="" alt="Sual şəkli">
+                    <div class="question-text" id="questionText"></div>
+                    <div id="answerArea"></div>
+                    <div id="resultMessage"></div>
+                    <div class="navigation-buttons">
+                        <button class="btn btn-secondary" onclick="previousQuestion()">← Əvvəlki</button>
+                        <button class="btn btn-primary" id="submitBtn" onclick="submitAnswer()">Yoxla</button>
+                        <button class="btn btn-ai" onclick="explainWithAI()">🤖 AI İzah Et</button>
+                        <button class="btn btn-secondary" onclick="nextQuestion()">Növbəti →</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Magistr Hazırlıq Platforması</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            init();
+        };
+    </script>
+</body>
+</html>
+

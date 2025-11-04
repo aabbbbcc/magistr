@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Magistr Hazırlıq</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="home.html" class="logo">🎓 Magistr Testləri</a>
+            <ul>
+                <li><a href="leaderboard.html" class="nav-icon-btn"><img src="leaderboard-icon.png" alt="Leaderboard"></a></li>
+                <li><a href="profile.html" class="nav-icon-btn"><img src="profile-icon.png" alt="Profile"></a></li>
+            </ul>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="nav-contact-btn" onclick="openContactModal()">Əlaqə</button>
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="contact-modal">
+        <div class="contact-modal-content">
+            <h2>📧 Bizimlə Əlaqə</h2>
+            <p style="text-align: center; color: #777; margin-bottom: 1rem; font-size: 0.9rem;">Fikir və təkliflərinizi bizə yazın</p>
+            <form class="contact-form" onsubmit="submitFeedback(event)">
+                <div>
+                    <label for="contactMessage">Mesajınız</label>
+                    <textarea id="contactMessage" required placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <div class="contact-form-buttons">
+                    <button type="button" class="btn-cancel" onclick="closeContactModal()">Ləğv et</button>
+                    <button type="submit" class="btn-submit">Göndər</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1 style="font-size: 2.5rem; font-weight: 900; margin-bottom: 2rem;">⚙️ Admin Panel</h1>
+        
+        <div class="admin-tabs">
+            <div class="admin-tab active" onclick="showAdminTab('addQuestion')">➕ Sual Əlavə Et</div>
+            <div class="admin-tab" onclick="showAdminTab('questions')">📝 Suallar</div>
+            <div class="admin-tab" onclick="showAdminTab('addTopic')">📚 Mövzu Əlavə Et</div>
+            <div class="admin-tab" onclick="showAdminTab('topics')">📋 Mövzular</div>
+            <div class="admin-tab" onclick="showAdminTab('addExamCard')">📝 İmtahan Kartı Əlavə Et</div>
+            <div class="admin-tab" onclick="showAdminTab('examCards')">🎯 İmtahan Kartları</div>
+        </div>
+
+        <!-- Add Question Tab -->
+        <div id="addQuestionTab" class="admin-content">
+            <h3 class="section-title">Yeni Sual Əlavə Et</h3>
+            <form id="questionForm" onsubmit="saveQuestion(event)">
+                <div class="form-group">
+                    <label>Fənn</label>
+                    <select id="adminSubject" onchange="updateTopicDropdown()" required>
+                        <option value="mentiq">Məntiq</option>
+                        <option value="informatika">İnformatika</option>
+                        <option value="ingilis">İngilis dili</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mövzu</label>
+                    <select id="adminTopic" required>
+                        <option value="">Mövzu seçin</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Sual Şəkli (isteğe bağlı)</label>
+                    <div class="file-upload-area" id="questionImageUpload" onclick="document.getElementById('questionImageInput').click()">
+                        <p style="font-weight: 700; color: #777;">🖼️ Şəkil yükləmək üçün klikləyin</p>
+                        <p style="font-size: 0.9rem; color: #999; margin-top: 0.5rem;">və ya buraya sürükləyin</p>
+                    </div>
+                    <input type="file" id="questionImageInput" accept="image/*" style="display: none;" onchange="previewQuestionImage(event)">
+                    <img id="questionImagePreview" class="image-preview hidden" src="" alt="Preview">
+                </div>
+                <div class="form-group">
+                    <label>Sual mətni</label>
+                    <textarea id="adminQuestion" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Sual növü</label>
+                    <select id="adminType" onchange="toggleOptions()" required>
+                        <option value="multiple">Variantlı (A, B, C, D, E)</option>
+                        <option value="open">Açıq cavab</option>
+                    </select>
+                </div>
+                <div id="optionsArea">
+                    <div class="form-group">
+                        <label>Variant A</label>
+                        <input type="text" id="optionA">
+                    </div>
+                    <div class="form-group">
+                        <label>Variant B</label>
+                        <input type="text" id="optionB">
+                    </div>
+                    <div class="form-group">
+                        <label>Variant C</label>
+                        <input type="text" id="optionC">
+                    </div>
+                    <div class="form-group">
+                        <label>Variant D</label>
+                        <input type="text" id="optionD">
+                    </div>
+                    <div class="form-group">
+                        <label>Variant E</label>
+                        <input type="text" id="optionE">
+                    </div>
+                    <div class="form-group">
+                        <label>Düzgün cavab</label>
+                        <select id="correctAnswer">
+                            <option value="A">A</option>
+                            <option value="B">B</option>
+                            <option value="C">C</option>
+                            <option value="D">D</option>
+                            <option value="E">E</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="openAnswerArea" class="hidden">
+                    <div class="form-group">
+                        <label>Düzgün cavab</label>
+                        <textarea id="openCorrectAnswer" rows="2"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Sual Saxla</button>
+            </form>
+        </div>
+
+        <!-- Questions Tab -->
+        <div id="questionsTab" class="admin-content hidden">
+            <h3 class="section-title">Bütün Suallar</h3>
+            <div class="questions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fənn</th>
+                            <th>Mövzu</th>
+                            <th>Sual</th>
+                            <th>Növ</th>
+                            <th>Şəkil</th>
+                            <th>Əməliyyatlar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="questionsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add Topic Tab -->
+        <div id="addTopicTab" class="admin-content hidden">
+            <h3 class="section-title">Yeni Mövzu Əlavə Et</h3>
+            <form id="topicForm" onsubmit="saveTopic(event)">
+                <div class="form-group">
+                    <label>Fənn</label>
+                    <select id="topicSubject" required>
+                        <option value="mentiq">Məntiq</option>
+                        <option value="informatika">İnformatika</option>
+                        <option value="ingilis">İngilis dili</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mövzu Adı</label>
+                    <input type="text" id="topicName" required placeholder="Məsələn: Riyazi məntiq">
+                </div>
+                <button type="submit" class="btn btn-primary">Mövzu Əlavə Et</button>
+            </form>
+        </div>
+
+        <!-- Topics Tab -->
+        <div id="topicsTab" class="admin-content hidden">
+            <h3 class="section-title">Bütün Mövzular</h3>
+            <div class="questions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fənn</th>
+                            <th>Mövzu</th>
+                            <th>Sualların sayı</th>
+                            <th>Əməliyyatlar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="topicsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Add Exam Card Tab -->
+        <div id="addExamCardTab" class="admin-content hidden">
+            <h3 class="section-title">Yeni İmtahan Kartı Əlavə Et</h3>
+            <form id="examCardForm" onsubmit="saveExamCard(event)">
+                <div class="form-group">
+                    <label>İmtahan Başlığı</label>
+                    <input type="text" id="examCardTitle" required placeholder="Məsələn: 2025 Magistr Sualları">
+                </div>
+                <div class="form-group">
+                    <label>Təsvir</label>
+                    <textarea id="examCardDescription" rows="3" required placeholder="İmtahan haqqında qısa məlumat"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">İmtahan Kartı Saxla</button>
+            </form>
+        </div>
+
+        <!-- Exam Cards Tab -->
+        <div id="examCardsTab" class="admin-content hidden">
+            <h3 class="section-title">Bütün İmtahan Kartları</h3>
+            <div class="questions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Başlıq</th>
+                            <th>Təsvir</th>
+                            <th>Əməliyyatlar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="examCardsTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Magistr Hazırlıq Platforması</p>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        window.onload = function() {
+            init();
+            loadQuestionsTable();
+            loadTopicsTable();
+            loadExamCardsTable();
+            updateTopicDropdown();
+            setupDragDrop();
+        };
+    </script>
+</body>
+</html>
+
